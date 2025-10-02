@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://y5jskpsj3kur"]
+
+[sub_resource type="GDScript" id="GDScript_cmanp"]
+script/source = "extends Node2D
+class_name Terra
+@export var status: int
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+func change_status(num :int) -> void: 
+	$Sprite2D.hframes = status
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ckrvo"]
+load_path = "res://.godot/imported/misc.png-99d87bd3146888a46ae136bab82252cf.ctex"
+
+[node name="Node2D" type="Node2D"]
+script = SubResource("GDScript_cmanp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("CompressedTexture2D_ckrvo")
+hframes = 3
+vframes = 3

@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://cwhaguv3662uw"]
+
+[ext_resource type="Script" uid="uid://c0fbmboeqg6po" path="res://item.gd" id="1_tnite"]
+[ext_resource type="Texture2D" uid="uid://cjjsfx4cqxg4h" path="res://TinyRanch_Assets/TinyFarm_Items.png" id="2_ttk8k"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kg5e7"]
+radius = 5.0
+height = 10.0
+
+[sub_resource type="Animation" id="Animation_ttk8k"]
+resource_name = "click"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kg5e7"]
+_data = {
+&"click": SubResource("Animation_ttk8k")
+}
+
+[node name="picareta" type="Node2D" node_paths=PackedStringArray("area2d")]
+script = ExtResource("1_tnite")
+tipo_item = 0
+area2d = NodePath("Sprite2D/Area2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_ttk8k")
+hframes = 7
+vframes = 4
+frame = 15
+
+[node name="Area2D" type="Area2D" parent="Sprite2D" groups=["item"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D"]
+shape = SubResource("CapsuleShape2D_kg5e7")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_kg5e7")
+}

@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://bo2lvejkg77wn"]
+
+[ext_resource type="Script" uid="uid://d4e502qipwxmo" path="res://cenoura.gd" id="1_vvf8g"]
+[ext_resource type="Texture2D" uid="uid://dghpnoy8lq8ox" path="res://TinyRanch_Assets/TinyFarm_Tiles.png" id="2_e5bt5"]
+[ext_resource type="Texture2D" uid="uid://bewow82s1e141" path="res://TinyRanch_Assets/TinyFarm_Crops.png" id="2_obmmv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_obmmv"]
+size = Vector2(11, 10)
+
+[node name="terra" type="Node2D" node_paths=PackedStringArray("fruit") groups=["terra"]]
+script = ExtResource("1_vvf8g")
+fruit = NodePath("Sprite2D")
+
+[node name="terra" type="Sprite2D" parent="."]
+position = Vector2(0, 1)
+texture = ExtResource("2_e5bt5")
+hframes = 9
+vframes = 5
+frame = 9
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_obmmv")
+hframes = 7
+vframes = 15
+frame = 100
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-0.5, 1)
+shape = SubResource("RectangleShape2D_obmmv")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
